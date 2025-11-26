@@ -1,0 +1,19 @@
+This directory contains the following images:
+
+1. Background Images:
+- castle-bg.jpg - Main background for hero sections
+- parchment-texture.jpg - Texture for content areas
+- fog.png - Overlay for fog animation
+
+2. UI Elements:
+- favicon.ico - Website favicon
+- logo.png - Website logo
+- blood-drip.png - Decorative element
+- wax-seal.png - Decorative element for posts
+
+3. Content Images:
+- featured-1.jpg - Featured blog post image
+- featured-2.jpg - Featured blog post image
+- featured-3.jpg - Featured blog post image
+
+Please replace these placeholder images with actual images that match the dark academia and vampire theme.

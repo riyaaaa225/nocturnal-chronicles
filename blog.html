@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read - Vampire Diaries</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-brand">
+            <h1>Vampire Diaries</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="blog.html" class="active">Read</a></li>
+            <li><a href="write.html">Write</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="login.html" class="login-btn">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Blog Header -->
+    <header class="blog-header">
+        <h1>Immortal Chronicles</h1>
+        <div class="blog-filters">
+            <input type="text" id="searchInput" placeholder="Search entries...">
+            <select id="sortSelect">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="popular">Most Popular</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- Blog Content -->
+    <main class="blog-content">
+        <div class="blog-list">
+            <!-- Blog entries will be dynamically added here -->
+        </div>
+        <aside class="blog-sidebar">
+            <div class="popular-tags">
+                <h3>Popular Tags</h3>
+                <div class="tag-cloud">
+                    <!-- Tags will be dynamically added here -->
+                </div>
+            </div>
+            <div class="recent-comments">
+                <h3>Recent Comments</h3>
+                <div class="comments-list">
+                    <!-- Comments will be dynamically added here -->
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Vampire Diaries. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="blog.js"></script>
+</body>
+</html>

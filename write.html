@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write - Vampire Diaries</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <!-- TinyMCE Editor -->
+    <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-brand">
+            <h1>Vampire Diaries</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="blog.html">Read</a></li>
+            <li><a href="write.html" class="active">Write</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="login.html" class="login-btn">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Write Header -->
+    <header class="write-header">
+        <h1>Pen Your Immortal Thoughts</h1>
+    </header>
+
+    <!-- Write Content -->
+    <main class="write-content">
+        <form id="writeForm" class="write-form">
+            <div class="form-group">
+                <input type="text" id="postTitle" placeholder="Title of your entry..." required>
+            </div>
+            
+            <div class="form-group">
+                <textarea id="editor"></textarea>
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="tags" placeholder="Add tags (comma-separated)">
+            </div>
+
+            <div class="form-group">
+                <label for="coverImage" class="image-upload">
+                    <span>Add Cover Image</span>
+                    <input type="file" id="coverImage" accept="image/*">
+                </label>
+                <div id="imagePreview" class="image-preview"></div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="saveDraft" class="secondary-btn">Save as Draft</button>
+                <button type="submit" class="primary-btn">Publish Entry</button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Vampire Diaries. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="write.js"></script>
+</body>
+</html> 

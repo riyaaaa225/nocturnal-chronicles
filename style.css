@@ -1,0 +1,829 @@
+/* Root Variables */
+:root {
+    --dark-bg: #1a1a1a;
+    --blood-red: #8b0000;
+    --parchment: #dcdcdc;
+    --gothic-border: #4b3621;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --gradient-overlay: linear-gradient(rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0.9));
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--dark-bg);
+    color: var(--parchment);
+    font-family: 'Libre Baskerville', serif;
+    line-height: 1.6;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Navigation */
+.main-nav {
+    background: rgba(26, 26, 26, 0.95);
+    padding: 1rem 2rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--blood-red);
+}
+
+.nav-brand h1 {
+    font-family: 'Cinzel Decorative', cursive;
+    color: var(--blood-red);
+    font-size: 1.8rem;
+    text-shadow: 2px 2px 4px var(--shadow);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--parchment);
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--blood-red);
+}
+
+.login-btn {
+    background: var(--blood-red);
+    padding: 0.5rem 1.5rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    background: #6b0000;
+    transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background: var(--gradient-overlay), var(--dark-bg);
+}
+
+.hero-content {
+    z-index: 2;
+}
+
+.animated-title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 4rem;
+    color: var(--blood-red);
+    margin-bottom: 1rem;
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+.subtext {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: var(--blood-red);
+    color: var(--parchment);
+    text-decoration: none;
+    font-family: 'Cinzel Decorative', cursive;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+    background: #6b0000;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px var(--shadow);
+}
+
+/* Fog Animation */
+.fog-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('assets/fog.png') repeat-x;
+    opacity: 0.3;
+    animation: fogMove 20s linear infinite;
+    pointer-events: none;
+}
+
+/* Blog Grid */
+.featured-blogs {
+    padding: 4rem 2rem;
+    background: var(--dark-bg);
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.blog-card {
+    background: rgba(75, 54, 33, 0.1);
+    border: 1px solid var(--gothic-border);
+    padding: 1.5rem;
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Calendar Widget */
+.calendar-widget {
+    padding: 2rem;
+    background: rgba(26, 26, 26, 0.8);
+    margin: 2rem;
+    border: 1px solid var(--gothic-border);
+    border-radius: 4px;
+}
+
+.calendar-container {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* Animations */
+@keyframes titleGlow {
+    from {
+        text-shadow: 0 0 10px var(--blood-red);
+    }
+    to {
+        text-shadow: 0 0 20px var(--blood-red),
+                     0 0 30px var(--blood-red);
+    }
+}
+
+@keyframes fogMove {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 1000px 0;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    
+    .animated-title {
+        font-size: 2.5rem;
+    }
+    
+    .subtext {
+        font-size: 1.2rem;
+    }
+    
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Blog Page Styles */
+.blog-header {
+    padding: 8rem 2rem 2rem;
+    text-align: center;
+    background: var(--gradient-overlay), var(--dark-bg);
+}
+
+.blog-header h1 {
+    font-family: 'Cinzel Decorative', cursive;
+    color: var(--blood-red);
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px var(--shadow);
+}
+
+.blog-filters {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.blog-filters input,
+.blog-filters select {
+    padding: 0.5rem 1rem;
+    background: rgba(75, 54, 33, 0.1);
+    border: 1px solid var(--gothic-border);
+    color: var(--parchment);
+    font-family: 'Libre Baskerville', serif;
+    border-radius: 4px;
+}
+
+.blog-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.blog-entry {
+    background: rgba(75, 54, 33, 0.1);
+    border: 1px solid var(--gothic-border);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+}
+
+.blog-entry:hover {
+    transform: translateY(-5px);
+}
+
+.blog-entry h2 {
+    font-family: 'Cinzel Decorative', cursive;
+    color: var(--blood-red);
+    margin-bottom: 1rem;
+}
+
+.entry-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+}
+
+.entry-tags {
+    margin: 1rem 0;
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: var(--blood-red);
+    color: var(--parchment);
+    border-radius: 20px;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.tag:hover {
+    background: #6b0000;
+}
+
+.blog-sidebar {
+    position: sticky;
+    top: 100px;
+}
+
+.popular-tags,
+.recent-comments {
+    background: rgba(75, 54, 33, 0.1);
+    border: 1px solid var(--gothic-border);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 4px;
+}
+
+.popular-tags h3,
+.recent-comments h3 {
+    font-family: 'Cinzel Decorative', cursive;
+    color: var(--blood-red);
+    margin-bottom: 1rem;
+}
+
+.comment {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--gothic-border);
+}
+
+.comment:last-child {
+    border-bottom: none;
+}
+
+.comment-text {
+    margin-bottom: 0.5rem;
+}
+
+.comment-meta {
+    font-size: 0.9rem;
+    color: var(--parchment);
+    opacity: 0.8;
+}
+
+/* Responsive Design for Blog Page */
+@media (max-width: 768px) {
+    .blog-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .blog-sidebar {
+        position: static;
+    }
+    
+    .blog-filters {
+        flex-direction: column;
+    }
+    
+    .blog-header h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Write Page Styles */
+.write-header {
+    padding: 8rem 2rem 2rem;
+    text-align: center;
+    background: var(--gradient-overlay), var(--dark-bg);
+}
+
+.write-header h1 {
+    font-family: 'Cinzel Decorative', cursive;
+    color: var(--blood-red);
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px var(--shadow);
+}
+
+.write-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.write-form {
+    background: rgba(75, 54, 33, 0.1);
+    border: 1px solid var(--gothic-border);
+    padding: 2rem;
+    border-radius: 4px;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(26, 26, 26, 0.8);
+    border: 1px solid var(--gothic-border);
+    color: var(--parchment);
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.1rem;
+    border-radius: 4px;
+}
+
+.form-group input[type="text"]::placeholder {
+    color: var(--parchment);
+    opacity: 0.6;
+}
+
+.image-upload {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: var(--blood-red);
+    color: var(--parchment);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.image-upload:hover {
+    background: #6b0000;
+}
+
+.image-upload input[type="file"] {
+    display: none;
+}
+
+.image-preview {
+    margin-top: 1rem;
+    position: relative;
+    max-width: 300px;
+}
+
+.image-preview img {
+    width: 100%;
+    height: 200px;
+    background: var(--gothic-border);
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.remove-image {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 25px;
+    height: 25px;
+    background: var(--blood-red);
+    color: var(--parchment);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: background 0.3s ease;
+}
+
+.remove-image:hover {
+    background: #6b0000;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Cinzel Decorative', cursive;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.primary-btn {
+    background: var(--blood-red);
+    color: var(--parchment);
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid var(--blood-red);
+    color: var(--blood-red);
+}
+
+.primary-btn:hover {
+    background: #6b0000;
+    transform: translateY(-2px);
+}
+
+.secondary-btn:hover {
+    background: rgba(139, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+/* TinyMCE Editor Customization */
+.tox-tinymce {
+    border: 1px solid var(--gothic-border) !important;
+    border-radius: 4px !important;
+}
+
+.tox .tox-toolbar__group {
+    border-color: var(--gothic-border) !important;
+}
+
+/* Notification */
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--blood-red);
+    color: var(--parchment);
+    padding: 1rem 2rem;
+    border-radius: 4px;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.notification.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Responsive Design for Write Page */
+@media (max-width: 768px) {
+    .write-header h1 {
+        font-size: 2rem;
+    }
+    
+    .write-content {
+        padding: 1rem;
+    }
+    
+    .write-form {
+        padding: 1rem;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+    }
+}
+
+/* Authentication Styles */
+.auth-content {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: var(--gradient-overlay), var(--dark-bg);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-box {
+    background: rgba(75, 54, 33, 0.1);
+    border: 1px solid var(--gothic-border);
+    padding: 2rem;
+    border-radius: 4px;
+    backdrop-filter: blur(10px);
+}
+
+.auth-box h2 {
+    font-family: 'Cinzel Decorative', cursive;
+    color: var(--blood-red);
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    text-shadow: 2px 2px 4px var(--shadow);
+}
+
+.auth-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.auth-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--parchment);
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.auth-form input[type="email"],
+.auth-form input[type="password"] {
+    width: 100%;
+    padding: 0.75rem;
+    background: rgba(26, 26, 26, 0.8);
+    border: 1px solid var(--gothic-border);
+    color: var(--parchment);
+    font-family: 'Libre Baskerville', serif;
+    border-radius: 4px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--blood-red);
+}
+
+.auth-form .primary-btn {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.auth-links {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.auth-links a {
+    color: var(--parchment);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.auth-links a:hover {
+    color: var(--blood-red);
+}
+
+/* Notification Types */
+.notification.error {
+    background: #6b0000;
+}
+
+/* Responsive Design for Auth Pages */
+@media (max-width: 768px) {
+    .auth-container {
+        padding: 1rem;
+    }
+    
+    .auth-box {
+        padding: 1.5rem;
+    }
+    
+    .auth-box h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* About Page Styles */
+.about-header {
+    background: var(--gradient-overlay), var(--dark-bg);
+    background-size: cover;
+    background-position: center;
+    height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 4rem;
+}
+
+.about-header h1 {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 4rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 1s ease-in;
+}
+
+.about-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.about-section {
+    margin-bottom: 4rem;
+    animation: slideUp 0.8s ease-out;
+}
+
+.about-section h2 {
+    font-family: 'Cinzel Decorative', cursive;
+    color: #8B0000;
+    margin-bottom: 1.5rem;
+    font-size: 2.5rem;
+}
+
+.about-section p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 2rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.feature-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.feature-card h3 {
+    font-family: 'Libre Baskerville', serif;
+    color: #8B0000;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.feature-card p {
+    font-size: 1rem;
+    margin-bottom: 0;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.cta-buttons .primary-btn,
+.cta-buttons .secondary-btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.cta-buttons .primary-btn {
+    background: #8B0000;
+    color: #fff;
+}
+
+.cta-buttons .secondary-btn {
+    background: transparent;
+    border: 2px solid #8B0000;
+    color: #8B0000;
+}
+
+.cta-buttons .primary-btn:hover {
+    background: #660000;
+    transform: translateY(-2px);
+}
+
+.cta-buttons .secondary-btn:hover {
+    background: #8B0000;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Responsive Styles for About Page */
+@media (max-width: 768px) {
+    .about-header h1 {
+        font-size: 3rem;
+    }
+
+    .about-section h2 {
+        font-size: 2rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+    }
+
+    .cta-buttons .primary-btn,
+    .cta-buttons .secondary-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Image Placeholders */
+.blog-card img,
+.feature-card img {
+    width: 100%;
+    height: 200px;
+    background: var(--gothic-border);
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Logo Placeholder */
+.nav-brand img {
+    height: 40px;
+    width: auto;
+    display: none; /* Hide until logo is available */
+}
+
+/* Favicon Placeholder */
+link[rel="icon"] {
+    /* Will use default favicon until custom one is available */
+}
